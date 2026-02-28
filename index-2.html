@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LUXEORA Fashion House — Bénin, Calavi Zogbadjè</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Josefin+Sans:wght@200;300;400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+
+/* ============================================================
+   VARIABLES & RESET
+============================================================ */
+:root {
+  --or:       #B8922A;
+  --or-lt:    #D4AC4A;
+  --or-pale:  #EDD89A;
+  --noir:     #060504;
+  --noir2:    #100E0B;
+  --noir3:    #1A1712;
+  --sable:    #F2EAD8;
+  --sable2:   #E2D8C4;
+  --cendre:   #7A7268;
+  --cendre2:  #B0A898;
+
+  --f-titre:  'Cinzel', serif;
+  --f-corps:  'EB Garamond', serif;
+  --f-bask:   'Libre Baskerville', serif;
+  --f-ui:     'Josefin Sans', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--noir);
+  color: var(--sable);
+  font-family: var(--f-corps);
+  overflow-x: hidden;
+}
+img { display: block; width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--noir); }
+::-webkit-scrollbar-thumb { background: var(--or); }
+
+/* ============================================================
+   GRAIN OVERLAY
+============================================================ */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9000;
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================
+   ANIMATIONS CSS UNIQUEMENT
+============================================================ */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(50px); } to { opacity:1; transform:none; } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes slideL   { from { opacity:0; transform:translateX(-60px); } to { opacity:1; transform:none; } }
+@keyframes slideR   { from { opacity:0; transform:translateX(60px); } to { opacity:1; transform:none; } }
+@keyframes zoomImg  { from { transform:scale(1.1); } to { transform:scale(1.0); } }
+@keyframes barreH   { from { width:0; } to { width:100%; } }
+@keyframes barreV   { from { height:0; } to { height:200px; } }
+@keyframes marquee  { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@keyframes pulse    { 0%,100% { opacity:.5; } 50% { opacity:1; } }
+@keyframes loaderFill { from { width:0; } to { width:100%; } }
+@keyframes loaderOut  { 0%,80% { opacity:1; visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+@keyframes pointBas { 0%,100% { transform:translateY(0); opacity:.7; } 50% { transform:translateY(9px); opacity:.3; } }
+@keyframes cardEnter{ from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:none; } }
+@keyframes tabSlide { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+
+/* ============================================================
+   LOADER (CSS-only : animation-fill-mode + visibility)
+============================================================ */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--noir);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 28px;
+  animation: loaderOut 3.4s ease forwards;
+  pointer-events: none;
+}
+.ld-nom {
+  font-family: var(--f-titre);
+  font-size: 3rem; letter-spacing: .6em;
+  color: var(--or-lt); text-transform: uppercase;
+  animation: fadeIn 1s .2s ease both;
+}
+.ld-barre-wrap {
+  width: 180px; height: 1px;
+  background: rgba(184,146,42,.2); overflow: hidden;
+}
+.ld-barre {
+  height: 100%; background: var(--or);
+  animation: loaderFill 2.4s cubic-bezier(.4,0,.2,1) forwards;
+}
+.ld-sub {
+  font-family: var(--f-ui); font-size: .55rem;
+  letter-spacing: .6em; text-transform: uppercase;
+  color: var(--cendre);
+  animation: fadeIn 1s .6s ease both;
+}
+
+/* ============================================================
+   HEADER FIXE
+============================================================ */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 5000;
+  padding: 28px 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(6,5,4,.85), transparent);
+  border-bottom: 1px solid rgba(184,146,42,.08);
+  animation: fadeIn .8s .2s ease both;
+}
+.logo { display: flex; flex-direction: column; gap: 4px; }
+.logo-nom {
+  font-family: var(--f-titre);
+  font-size: 1.55rem; letter-spacing: .45em;
+  color: var(--or-lt); font-weight: 900;
+  line-height: 1; text-transform: uppercase;
+}
+.logo-sous {
+  font-family: var(--f-ui); font-size: .42rem;
+  letter-spacing: .7em; color: var(--cendre);
+  text-transform: uppercase;
+}
+nav ul { display: flex; list-style: none; gap: 40px; align-items: center; }
+nav a {
+  font-family: var(--f-ui); font-size: .62rem;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--sable2);
+  position: relative;
+  transition: color .3s;
+}
+nav a::after {
+  content: '';
+  position: absolute; bottom: -5px; left: 0;
+  width: 0; height: 1px; background: var(--or);
+  transition: width .35s ease;
+}
+nav a:hover { color: var(--or-pale); }
+nav a:hover::after { width: 100%; }
+.nav-cta {
+  border: 1px solid var(--or) !important;
+  color: var(--or) !important;
+  padding: 9px 22px;
+  transition: background .3s, color .3s !important;
+}
+.nav-cta:hover {
+  background: var(--or) !important;
+  color: var(--noir) !important;
+}
+.nav-cta::after { display: none !important; }
+
+/* ============================================================
+   HERO
+============================================================ */
+#hero {
+  position: relative; height: 100vh; min-height: 680px;
+  overflow: hidden; display: flex; align-items: center;
+}
+.hero-fond {
+  position: absolute; inset: 0;
+  background: linear-gradient(145deg, #06100A 0%, #100B06 60%, #060504 100%);
+}
+.hero-img {
+  position: absolute; inset: 0;
+}
+.hero-img img {
+  height: 100%; object-fit: cover;
+  object-position: center 20%;
+  opacity: .32;
+  animation: zoomImg 14s ease forwards;
+}
+.hero-superpos {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, rgba(6,5,4,.97) 0%, rgba(6,5,4,.55) 55%, rgba(6,5,4,.08) 100%),
+    linear-gradient(to top, rgba(6,5,4,.85) 0%, transparent 55%);
+}
+/* Ligne verticale décorative */
+.hero-vline {
+  position: absolute; right: 14%; top: 50%;
+  transform: translateY(-50%);
+  width: 1px; height: 0;
+  background: linear-gradient(to bottom, transparent, var(--or), transparent);
+  animation: barreV 2s 2s ease forwards;
+}
+.hero-contenu {
+  position: relative; z-index: 2;
+  padding-left: 10vw; max-width: 760px;
+}
+.hero-eyebrow {
+  font-family: var(--f-ui); font-size: .58rem;
+  letter-spacing: .65em; text-transform: uppercase;
+  color: var(--or);
+  display: flex; align-items: center; gap: 18px;
+  margin-bottom: 34px;
+  animation: fadeUp 1s .4s ease both;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 44px; height: 1px; background: var(--or);
+}
+.hero-titre {
+  font-family: var(--f-titre);
+  font-size: clamp(3rem, 7.5vw, 7rem);
+  font-weight: 900; line-height: .96;
+  letter-spacing: .04em; text-transform: uppercase;
+  color: #FAF7F2;
+  margin-bottom: 30px;
+  animation: fadeUp 1s .7s ease both;
+}
+.hero-titre span {
+  display: block;
+  font-family: var(--f-bask);
+  font-style: italic; font-weight: 400;
+  font-size: .55em; letter-spacing: .06em;
+  color: var(--or-lt); margin-top: 10px;
+  text-transform: none;
+}
+.hero-corps {
+  font-family: var(--f-corps); font-size: 1.15rem;
+  color: var(--cendre2); line-height: 1.85;
+  max-width: 480px; margin-bottom: 50px;
+  animation: fadeUp 1s 1s ease both;
+}
+.hero-btns {
+  display: flex; gap: 22px; align-items: center;
+  animation: fadeUp 1s 1.3s ease both;
+}
+.btn-or {
+  font-family: var(--f-ui); font-size: .64rem;
+  letter-spacing: .32em; text-transform: uppercase;
+  background: var(--or); color: var(--noir);
+  padding: 17px 44px; display: inline-block;
+  position: relative; overflow: hidden;
+  transition: background .3s, transform .3s, box-shadow .3s;
+}
+.btn-or::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform .55s;
+}
+.btn-or:hover::before { transform: translateX(100%); }
+.btn-or:hover {
+  background: var(--or-lt);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(184,146,42,.3);
+}
+.btn-contour {
+  font-family: var(--f-ui); font-size: .64rem;
+  letter-spacing: .32em; text-transform: uppercase;
+  color: var(--sable2); padding: 17px 44px;
+  border: 1px solid rgba(242,234,216,.25);
+  display: inline-block;
+  transition: border-color .3s, color .3s;
+}
+.btn-contour:hover { border-color: var(--or); color: var(--or-pale); }
+
+.hero-scroll {
+  position: absolute; bottom: 44px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  animation: fadeIn 1s 2.5s ease both;
+}
+.hero-scroll span {
+  font-family: var(--f-ui); font-size: .5rem;
+  letter-spacing: .55em; text-transform: uppercase; color: var(--cendre);
+}
+.scroll-ligne {
+  width: 1px; height: 52px;
+  background: linear-gradient(to bottom, var(--or), transparent);
+  animation: pointBas 2.2s ease-in-out infinite;
+}
+
+/* ============================================================
+   MARQUEE
+============================================================ */
+.mq {
+  background: var(--or); padding: 15px 0; overflow: hidden;
+}
+.mq-piste {
+  display: flex; white-space: nowrap;
+  animation: marquee 38s linear infinite;
+  width: max-content;
+}
+.mq-piste span {
+  font-family: var(--f-titre); font-size: .8rem;
+  font-weight: 600; letter-spacing: .18em;
+  color: var(--noir); padding: 0 36px; text-transform: uppercase;
+}
+.mq-pt {
+  display: inline-block; width: 4px; height: 4px;
+  background: rgba(6,5,4,.4); border-radius: 50%;
+  vertical-align: middle; margin: 0 8px;
+}
+
+/* ============================================================
+   UTILITAIRES SECTIONS
+============================================================ */
+.sec { padding: 120px 64px; }
+.sec-ew {
+  font-family: var(--f-ui); font-size: .56rem;
+  letter-spacing: .65em; text-transform: uppercase; color: var(--or);
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 18px;
+}
+.sec-ew::before { content: ''; display: block; width: 28px; height: 1px; background: var(--or); }
+.sec-ew.c { justify-content: center; }
+.sec-ew.c::before { display: none; }
+.sec-t {
+  font-family: var(--f-titre);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 900; letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #FAF7F2; line-height: 1.08; margin-bottom: 18px;
+}
+.sec-t em {
+  font-family: var(--f-bask); font-style: italic; font-weight: 400;
+  color: var(--or-lt); font-size: .85em;
+  text-transform: none; letter-spacing: .03em;
+}
+.regle {
+  width: 52px; height: 1px;
+  background: linear-gradient(to right, var(--or), transparent);
+  margin-bottom: 44px;
+}
+.regle.c { margin: 0 auto 44px; }
+
+/* ============================================================
+   TABS COLLECTIONS — CSS ONLY via :checked
+============================================================ */
+#collections { background: var(--noir2); }
+
+/* Cacher les inputs radio */
+.tab-radio { display: none; }
+
+.tabs-labels {
+  display: flex; justify-content: center;
+  border: 1px solid rgba(184,146,42,.2);
+  width: fit-content; margin: 0 auto 70px;
+}
+.tab-label {
+  font-family: var(--f-ui); font-size: .62rem;
+  letter-spacing: .4em; text-transform: uppercase;
+  padding: 16px 46px;
+  color: var(--cendre2);
+  border-right: 1px solid rgba(184,146,42,.2);
+  cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: background .35s, color .35s;
+}
+.tab-label:last-child { border-right: none; }
+.tab-label::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px; background: var(--or);
+  transition: width .4s ease;
+}
+.tab-label:hover { color: var(--or-pale); background: rgba(184,146,42,.06); }
+.tab-label:hover::before { width: 100%; }
+
+/* Onglet actif via :checked */
+#tab-homme:checked ~ .tabs-wrap .tab-label[for="tab-homme"],
+#tab-femme:checked  ~ .tabs-wrap .tab-label[for="tab-femme"],
+#tab-couple:checked ~ .tabs-wrap .tab-label[for="tab-couple"] {
+  color: var(--or-pale);
+  background: rgba(184,146,42,.08);
+}
+#tab-homme:checked ~ .tabs-wrap .tab-label[for="tab-homme"]::before,
+#tab-femme:checked  ~ .tabs-wrap .tab-label[for="tab-femme"]::before,
+#tab-couple:checked ~ .tabs-wrap .tab-label[for="tab-couple"]::before {
+  width: 100%;
+}
+
+/* Panneaux */
+.tab-panneau { display: none; }
+#tab-homme:checked ~ .tabs-wrap .tab-panneau[data-tab="homme"],
+#tab-femme:checked  ~ .tabs-wrap .tab-panneau[data-tab="femme"],
+#tab-couple:checked ~ .tabs-wrap .tab-panneau[data-tab="couple"] {
+  display: block;
+  animation: tabSlide .5s ease both;
+}
+
+/* Par défaut : homme visible */
+.tab-panneau[data-tab="homme"] { display: block; animation: tabSlide .5s ease both; }
+
+/* Séparateur sous-catégorie */
+.sous-cat {
+  font-family: var(--f-ui); font-size: .65rem;
+  color: var(--or); letter-spacing: .5em;
+  margin: 60px 0 28px;
+  display: flex; align-items: center; gap: 20px;
+  text-transform: uppercase;
+}
+.sous-cat::before, .sous-cat::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(184,146,42,.35), transparent);
+}
+
+/* Grille produits */
+.grille-prod {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.carte-prod {
+  background: var(--noir3);
+  position: relative; overflow: hidden;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.carte-prod:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.6);
+}
+.prod-img { overflow: hidden; aspect-ratio: 2/3; position: relative; }
+.prod-img img {
+  height: 100%; object-fit: cover; object-position: center top;
+  transition: transform .8s ease, filter .5s;
+  filter: brightness(.9);
+}
+.carte-prod:hover .prod-img img {
+  transform: scale(1.07); filter: brightness(.7);
+}
+.etiquette {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--or); color: var(--noir);
+  font-family: var(--f-ui); font-size: .48rem;
+  letter-spacing: .32em; text-transform: uppercase;
+  padding: 5px 13px; z-index: 2;
+}
+.prod-superpos {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(6,5,4,.92) 0%, rgba(6,5,4,.05) 55%);
+  opacity: .55; transition: opacity .4s;
+  display: flex; align-items: flex-end; padding: 22px;
+}
+.carte-prod:hover .prod-superpos { opacity: 1; }
+.prod-lien {
+  font-family: var(--f-ui); font-size: .55rem;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--or-lt);
+  border-bottom: 1px solid var(--or-lt); padding-bottom: 3px;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .4s, transform .4s;
+  display: inline-block;
+}
+.carte-prod:hover .prod-lien { opacity: 1; transform: none; }
+.prod-info { padding: 22px 18px; }
+.prod-cat {
+  font-family: var(--f-ui); font-size: .5rem;
+  letter-spacing: .38em; text-transform: uppercase;
+  color: var(--cendre); margin-bottom: 7px;
+}
+.prod-nom {
+  font-family: var(--f-bask); font-size: 1rem;
+  font-weight: 700; color: #FAF7F2;
+  margin-bottom: 6px; line-height: 1.3;
+}
+.prod-prix {
+  font-family: var(--f-corps); font-size: .95rem;
+  font-style: italic; color: var(--or);
+}
+
+/* ============================================================
+   À PROPOS — 2 colonnes
+============================================================ */
+#apropos {
+  background: var(--noir);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; min-height: 85vh;
+}
+.ap-visuel { position: relative; overflow: hidden; }
+.ap-visuel img {
+  height: 100%; object-fit: cover; object-position: center 20%;
+  transition: transform .8s;
+}
+.ap-visuel:hover img { transform: scale(1.04); }
+.ap-superpos {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, transparent 60%, var(--noir) 100%),
+    linear-gradient(to top, rgba(6,5,4,.55) 0%, transparent 50%);
+}
+.ap-badge {
+  position: absolute; bottom: 60px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(6,5,4,.88);
+  border: 1px solid rgba(184,146,42,.35);
+  padding: 28px 36px; text-align: center; min-width: 200px;
+  backdrop-filter: blur(10px);
+}
+.ap-badge-num {
+  font-family: var(--f-titre); font-size: 3.5rem;
+  font-weight: 900; color: var(--or); line-height: 1; display: block;
+}
+.ap-badge-lbl {
+  font-family: var(--f-ui); font-size: .52rem;
+  letter-spacing: .45em; text-transform: uppercase;
+  color: var(--cendre2); margin-top: 8px; display: block;
+}
+.ap-contenu {
+  padding: 100px 80px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.ap-contenu p {
+  font-family: var(--f-corps); font-size: 1.1rem;
+  color: var(--cendre2); line-height: 1.9; margin-bottom: 22px;
+}
+.ap-stats {
+  display: flex; gap: 44px; margin: 44px 0; padding: 36px 0;
+  border-top: 1px solid rgba(184,146,42,.12);
+  border-bottom: 1px solid rgba(184,146,42,.12);
+}
+.stat-n {
+  font-family: var(--f-titre); font-size: 2.6rem;
+  font-weight: 900; color: var(--or); line-height: 1;
+}
+.stat-l {
+  font-family: var(--f-ui); font-size: .5rem;
+  letter-spacing: .4em; text-transform: uppercase;
+  color: var(--cendre); margin-top: 7px;
+}
+
+/* ============================================================
+   PROMOTIONS
+============================================================ */
+#promo {
+  background: var(--noir2);
+  padding: 120px 64px;
+  position: relative; overflow: hidden;
+}
+.promo-fond-txt {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--f-titre); font-size: 22vw;
+  font-weight: 900; color: rgba(184,146,42,.03);
+  white-space: nowrap; pointer-events: none;
+  line-height: 1; text-transform: uppercase;
+}
+.grille-promo {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; max-width: 1280px; margin: 0 auto;
+  position: relative; z-index: 1;
+}
+.carte-promo {
+  border: 1px solid rgba(184,146,42,.18);
+  padding: 56px 44px;
+  position: relative; overflow: hidden;
+  transition: border-color .4s, transform .4s;
+  background: rgba(255,255,255,.02);
+}
+.carte-promo::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 2px; height: 0;
+  background: linear-gradient(to bottom, var(--or), transparent);
+  transition: height .5s ease;
+}
+.carte-promo:hover { border-color: rgba(184,146,42,.45); transform: translateY(-7px); }
+.carte-promo:hover::before { height: 100%; }
+.promo-badge {
+  display: inline-block;
+  background: var(--or); color: var(--noir);
+  font-family: var(--f-ui); font-size: .5rem;
+  letter-spacing: .35em; text-transform: uppercase;
+  padding: 5px 16px; margin-bottom: 28px;
+}
+.promo-pct {
+  font-family: var(--f-titre); font-size: 5.5rem;
+  font-weight: 900; color: var(--or-lt); line-height: 1; margin-bottom: 14px;
+}
+.promo-h {
+  font-family: var(--f-bask); font-size: 1.35rem;
+  font-weight: 700; color: #FAF7F2; margin-bottom: 14px;
+}
+.promo-p {
+  font-family: var(--f-corps); font-size: 1rem;
+  color: var(--cendre); line-height: 1.75; margin-bottom: 36px;
+}
+
+/* ============================================================
+   TÉMOIGNAGES
+============================================================ */
+#temoignages { background: var(--noir); padding: 120px 64px; }
+.grille-temo {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; max-width: 1280px; margin: 0 auto;
+}
+.carte-temo {
+  border: 1px solid rgba(184,146,42,.1);
+  padding: 46px 38px;
+  transition: transform .4s, box-shadow .4s, border-color .4s;
+  background: rgba(255,255,255,.02);
+}
+.carte-temo:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 24px 70px rgba(0,0,0,.55);
+  border-color: rgba(184,146,42,.3);
+}
+.guillemet {
+  font-family: var(--f-titre); font-size: 4.5rem;
+  color: var(--or); opacity: .3; line-height: .5;
+  margin-bottom: 22px; display: block;
+}
+.etoiles { display: flex; gap: 4px; margin-bottom: 20px; }
+.etoile { color: var(--or); font-size: .95rem; }
+.temo-txt {
+  font-family: var(--f-corps); font-size: 1.05rem;
+  font-style: italic; color: var(--cendre2);
+  line-height: 1.9; margin-bottom: 32px;
+}
+.temo-auteur {
+  display: flex; align-items: center; gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(184,146,42,.1);
+}
+.temo-avatar {
+  width: 50px; height: 50px; border-radius: 50%;
+  overflow: hidden; border: 1.5px solid var(--or); flex-shrink: 0;
+}
+.temo-avatar img { height: 100%; object-fit: cover; }
+.temo-nom {
+  font-family: var(--f-bask); font-size: .95rem;
+  font-weight: 700; color: #FAF7F2; margin-bottom: 2px;
+}
+.temo-role {
+  font-family: var(--f-ui); font-size: .5rem;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--cendre);
+}
+
+/* ============================================================
+   GALERIE STRIP
+============================================================ */
+#galerie { display: flex; height: 26vw; min-height: 220px; }
+.gal-item { flex: 1; overflow: hidden; position: relative; }
+.gal-item img {
+  height: 100%; object-fit: cover;
+  filter: brightness(.6) saturate(.85);
+  transition: transform .7s ease, filter .5s;
+}
+.gal-item:hover img { transform: scale(1.1); filter: brightness(.4) saturate(1.2); }
+.gal-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .4s;
+}
+.gal-item:hover .gal-overlay { opacity: 1; }
+.gal-sym {
+  font-family: var(--f-titre); color: var(--or); font-size: 2rem;
+}
+
+/* ============================================================
+   NEWSLETTER
+============================================================ */
+#newsletter { background: var(--noir2); padding: 120px 64px; }
+.nl-wrap {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 100px; align-items: start;
+}
+.nl-gauche p {
+  font-family: var(--f-corps); font-size: 1.05rem;
+  color: var(--cendre2); line-height: 1.9; margin-bottom: 20px;
+}
+.nl-contact { margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(184,146,42,.14); }
+.nl-ci { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+.nl-ico { color: var(--or); font-size: .95rem; margin-top: 2px; flex-shrink: 0; }
+.nl-ct { font-family: var(--f-corps); font-size: 1rem; color: var(--cendre2); line-height: 1.65; }
+.nl-ct a { color: var(--cendre2); transition: color .3s; }
+.nl-ct a:hover { color: var(--or-lt); }
+
+/* Formulaire */
+.fg { margin-bottom: 24px; }
+.fg label {
+  display: block; font-family: var(--f-ui);
+  font-size: .52rem; letter-spacing: .45em;
+  text-transform: uppercase; color: var(--cendre); margin-bottom: 10px;
+}
+.fg input {
+  width: 100%; background: transparent;
+  border: none; border-bottom: 1px solid rgba(184,146,42,.25);
+  padding: 12px 0;
+  font-family: var(--f-corps); font-size: 1rem;
+  color: var(--sable); outline: none; transition: border-color .3s;
+}
+.fg input::placeholder { color: var(--cendre); font-style: italic; }
+.fg input:focus { border-bottom-color: var(--or); }
+.cbg { display: flex; gap: 13px; align-items: flex-start; margin-bottom: 36px; }
+.cbg input[type=checkbox] {
+  width: 15px; height: 15px; accent-color: var(--or);
+  flex-shrink: 0; margin-top: 4px;
+}
+.cbg label {
+  font-family: var(--f-corps); font-size: .9rem;
+  color: var(--cendre); line-height: 1.65;
+}
+.cbg label a { color: var(--or-lt); }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+  background: var(--noir2);
+  border-top: 1px solid rgba(184,146,42,.1);
+  padding: 90px 64px 0;
+}
+.ft-haut {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  gap: 70px; max-width: 1280px; margin: 0 auto;
+  padding-bottom: 70px;
+  border-bottom: 1px solid rgba(184,146,42,.08);
+}
+.ft-logo-nom {
+  font-family: var(--f-titre); font-size: 2rem;
+  font-weight: 900; letter-spacing: .4em;
+  color: var(--or-lt); text-transform: uppercase;
+  display: block; margin-bottom: 5px;
+}
+.ft-logo-sous {
+  font-family: var(--f-ui); font-size: .44rem;
+  letter-spacing: .7em; color: var(--cendre);
+  text-transform: uppercase; display: block; margin-bottom: 26px;
+}
+.ft-marque p {
+  font-family: var(--f-corps); font-size: .98rem;
+  color: var(--cendre); line-height: 1.85;
+  max-width: 310px; margin-bottom: 30px;
+}
+.ft-socials { display: flex; gap: 12px; }
+.ft-soc {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(184,146,42,.22);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-ui); font-size: .55rem;
+  color: var(--cendre);
+  transition: border-color .3s, color .3s, background .3s;
+}
+.ft-soc:hover { border-color: var(--or); color: var(--or); background: rgba(184,146,42,.06); }
+.ft-col h4 {
+  font-family: var(--f-ui); font-size: .55rem;
+  letter-spacing: .52em; text-transform: uppercase;
+  color: var(--or); margin-bottom: 26px;
+}
+.ft-col ul { list-style: none; }
+.ft-col ul li { margin-bottom: 12px; }
+.ft-col ul li a {
+  font-family: var(--f-corps); font-size: .98rem;
+  color: var(--cendre); transition: color .3s, padding-left .3s; display: inline-block;
+}
+.ft-col ul li a:hover { color: var(--or-lt); padding-left: 7px; }
+.ft-ci { display: flex; gap: 13px; align-items: flex-start; margin-bottom: 17px; }
+.ft-ici { color: var(--or); margin-top: 2px; flex-shrink: 0; }
+.ft-ct { font-family: var(--f-corps); font-size: .95rem; color: var(--cendre); line-height: 1.65; }
+.ft-ct a { color: var(--cendre); transition: color .3s; }
+.ft-ct a:hover { color: var(--or-lt); }
+
+.ft-bas {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 26px 0; max-width: 1280px; margin: 0 auto;
+}
+.ft-copy {
+  font-family: var(--f-ui); font-size: .52rem;
+  letter-spacing: .28em; text-transform: uppercase; color: var(--cendre);
+}
+.ft-copy span { color: var(--or); }
+.ft-legal { display: flex; gap: 28px; }
+.ft-legal a {
+  font-family: var(--f-ui); font-size: .52rem;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--cendre); transition: color .3s;
+}
+.ft-legal a:hover { color: var(--or); }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1200px) {
+  .grille-prod { grid-template-columns: repeat(2, 1fr); }
+  .ft-haut { grid-template-columns: 1fr 1fr; gap: 44px; }
+  .nl-wrap { gap: 60px; }
+}
+@media (max-width: 900px) {
+  header { padding: 18px 28px; }
+  nav ul { display: none; }
+  .sec { padding: 80px 28px; }
+  #apropos { grid-template-columns: 1fr; }
+  .ap-visuel { height: 60vw; min-height: 320px; }
+  .ap-contenu { padding: 60px 28px; }
+  .grille-temo { grid-template-columns: 1fr; }
+  .grille-promo { grid-template-columns: 1fr; }
+  .nl-wrap { grid-template-columns: 1fr; gap: 50px; }
+  .ft-haut { grid-template-columns: 1fr 1fr; gap: 36px; }
+  #galerie { height: 40vw; }
+  .tabs-labels { flex-direction: column; width: 100%; max-width: 400px; }
+  .tab-label { border-right: none; border-bottom: 1px solid rgba(184,146,42,.2); }
+  .tab-label:last-child { border-bottom: none; }
+}
+@media (max-width: 600px) {
+  .grille-prod { grid-template-columns: 1fr; }
+  .ft-haut { grid-template-columns: 1fr; }
+  .ft-bas { flex-direction: column; gap: 14px; text-align: center; }
+  .hero-titre { font-size: 2.5rem; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  #galerie { flex-wrap: wrap; height: auto; }
+  .gal-item { flex: 0 0 50%; height: 44vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOADER
+============================================================ -->
+<div id="loader">
+  <div class="ld-nom">Luxeora</div>
+  <div class="ld-barre-wrap"><div class="ld-barre"></div></div>
+  <div class="ld-sub">Fashion House &nbsp;·&nbsp; Bénin · Calavi Zogbadjè</div>
+</div>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header>
+  <a href="#hero" class="logo">
+    <span class="logo-nom">Luxeora</span>
+    <span class="logo-sous">Fashion House</span>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#apropos">La Maison</a></li>
+      <li><a href="#promo">Offres</a></li>
+      <li><a href="#temoignages">Témoignages</a></li>
+      <li><a href="#newsletter" class="nav-cta">S'inscrire</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero">
+  <div class="hero-fond"></div>
+  <div class="hero-img">
+    <img
+      src="https://images.unsplash.com/photo-1590735213920-68192a487bc2?w=1920&auto=format&fit=crop&q=85"
+      alt="LUXEORA — Homme en tenue africaine traditionnelle"
+    />
+  </div>
+  <div class="hero-superpos"></div>
+  <div class="hero-vline"></div>
+
+  <div class="hero-contenu">
+    <div class="hero-eyebrow">Collection Printemps · Été 2025</div>
+    <h1 class="hero-titre">
+      L'Élégance<br>Africaine
+      <span>Rencontre la Haute Couture Européenne</span>
+    </h1>
+    <p class="hero-corps">
+      Pagnes traditionnels, boubous brodés, tenues européennes sur mesure — LUXEORA célèbre deux héritages, une seule vision du luxe, depuis Calavi Zogbadjè, Bénin.
+    </p>
+    <div class="hero-btns">
+      <a href="#collections" class="btn-or">Explorer les Collections</a>
+      <a href="#apropos" class="btn-contour">Notre Maison</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Défiler</span>
+    <div class="scroll-ligne"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MARQUEE
+============================================================ -->
+<div class="mq">
+  <div class="mq-piste" aria-hidden="true">
+    <span>Collection Homme</span><span class="mq-pt"></span>
+    <span>Collection Femme</span><span class="mq-pt"></span>
+    <span>Collection Couple</span><span class="mq-pt"></span>
+    <span>Tenues en Pagne</span><span class="mq-pt"></span>
+    <span>Haute Couture Européenne</span><span class="mq-pt"></span>
+    <span>Calavi Zogbadjè · Bénin</span><span class="mq-pt"></span>
+    <span>Collection Homme</span><span class="mq-pt"></span>
+    <span>Collection Femme</span><span class="mq-pt"></span>
+    <span>Collection Couple</span><span class="mq-pt"></span>
+    <span>Tenues en Pagne</span><span class="mq-pt"></span>
+    <span>Haute Couture Européenne</span><span class="mq-pt"></span>
+    <span>Calavi Zogbadjè · Bénin</span><span class="mq-pt"></span>
+  </div>
+</div>
+
+<!-- ============================================================
+     COLLECTIONS — TABS CSS ONLY
+============================================================ -->
+<section id="collections" class="sec">
+
+  <div style="text-align:center;margin-bottom:60px">
+    <div class="sec-ew c">Nos Collections 2025</div>
+    <h2 class="sec-t">Trois Univers,<br><em>Une Excellence</em></h2>
+    <div class="regle c"></div>
+  </div>
+
+  <!-- Les 3 radios AVANT le wrapper (siblings CSS) -->
+  <input type="radio" name="onglet" id="tab-homme" class="tab-radio" checked/>
+  <input type="radio" name="onglet" id="tab-femme"  class="tab-radio"/>
+  <input type="radio" name="onglet" id="tab-couple" class="tab-radio"/>
+
+  <div class="tabs-wrap">
+    <!-- Labels / boutons d'onglets -->
+    <div class="tabs-labels">
+      <label for="tab-homme" class="tab-label">Collection Homme</label>
+      <label for="tab-femme"  class="tab-label">Collection Femme</label>
+      <label for="tab-couple" class="tab-label">Collection Couple</label>
+    </div>
+
+    <!-- ===== PANNEAU HOMME ===== -->
+    <div class="tab-panneau" data-tab="homme">
+
+      <div class="sous-cat">Tenues en Pagne Traditionnel — Homme</div>
+      <div class="grille-prod">
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Nouveau</span>
+            <img
+              src="https://images.unsplash.com/photo-1590735213920-68192a487bc2?w=700&auto=format&fit=crop&q=80"
+              alt="Homme en grand boubou pagne brodé"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne · Grand Boubou</p>
+            <h3 class="prod-nom">Grand Boubou Impérial Brodé</h3>
+            <p class="prod-prix">145 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=700&auto=format&fit=crop&q=80"
+              alt="Homme en agbada traditionnel africain"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne · Agbada</p>
+            <h3 class="prod-nom">Agbada Royal Or & Ébène</h3>
+            <p class="prod-prix">189 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Exclusif</span>
+            <img
+              src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700&auto=format&fit=crop&q=80"
+              alt="Homme en dashiki africain traditionnel"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne · Dashiki</p>
+            <h3 class="prod-nom">Dashiki de Cour Blanc & Or</h3>
+            <p class="prod-prix">98 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700&auto=format&fit=crop&q=80"
+              alt="Homme africain en tenue traditionnelle"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne · Kaftan</p>
+            <h3 class="prod-nom">Kaftan Prestige Ébène</h3>
+            <p class="prod-prix">112 000 FCFA</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sous-cat" style="margin-top:70px">Tenues Européennes — Homme</div>
+      <div class="grille-prod">
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Best-Seller</span>
+            <img
+              src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=700&auto=format&fit=crop&q=80"
+              alt="Costume noir homme élégant"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Costume sur mesure</p>
+            <h3 class="prod-nom">Costume Charbon Slim</h3>
+            <p class="prod-prix">245 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=700&auto=format&fit=crop&q=80"
+              alt="Smoking blanc homme de soirée"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Smoking</p>
+            <h3 class="prod-nom">Smoking Blanc Ivoire</h3>
+            <p class="prod-prix">310 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=700&auto=format&fit=crop&q=80"
+              alt="Blazer cachemire homme"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Blazer</p>
+            <h3 class="prod-nom">Blazer Cachemire Taupe</h3>
+            <p class="prod-prix">165 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Édition Ltd.</span>
+            <img
+              src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=700&auto=format&fit=crop&q=80"
+              alt="Manteau prestige laine homme"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Manteau</p>
+            <h3 class="prod-nom">Manteau Prestige Laine</h3>
+            <p class="prod-prix">380 000 FCFA</p>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- fin panneau homme -->
+
+    <!-- ===== PANNEAU FEMME ===== -->
+    <div class="tab-panneau" data-tab="femme">
+
+      <div class="sous-cat">Tenues en Pagne Traditionnel — Femme</div>
+      <div class="grille-prod">
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Nouveau</span>
+            <img
+              src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&auto=format&fit=crop&q=80"
+              alt="Femme en pagne kente africain"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne · Kente</p>
+            <h3 class="prod-nom">Robe Kente Royale</h3>
+            <p class="prod-prix">135 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=700&auto=format&fit=crop&q=80"
+              alt="Femme en boubou africain brodé d'or"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne · Boubou</p>
+            <h3 class="prod-nom">Boubou Femme Broderies Dorées</h3>
+            <p class="prod-prix">158 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Exclusif</span>
+            <img
+              src="https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=700&auto=format&fit=crop&q=80"
+              alt="Femme en pagne tissé africain traditionnel"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne tissé · Ensemble</p>
+            <h3 class="prod-nom">Ensemble Pagne d'Or</h3>
+            <p class="prod-prix">88 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=700&auto=format&fit=crop&q=80"
+              alt="Femme en kaftan pagne imprimé africain"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne · Kaftan</p>
+            <h3 class="prod-nom">Kaftan Imprimé Soleil</h3>
+            <p class="prod-prix">105 000 FCFA</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sous-cat" style="margin-top:70px">Tenues Européennes — Femme</div>
+      <div class="grille-prod">
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Best-Seller</span>
+            <img
+              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&auto=format&fit=crop&q=80"
+              alt="Robe de soirée élégante femme"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Robe de soirée</p>
+            <h3 class="prod-nom">Robe Éclat Crème</h3>
+            <p class="prod-prix">215 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=700&auto=format&fit=crop&q=80"
+              alt="Tailleur femme paris minuit"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Tailleur</p>
+            <h3 class="prod-nom">Tailleur Paris Minuit</h3>
+            <p class="prod-prix">198 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop&q=80"
+              alt="Robe cocktail femme ardoise"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Cocktail</p>
+            <h3 class="prod-nom">Robe Cocktail Ardoise</h3>
+            <p class="prod-prix">162 000 FCFA</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Édition Ltd.</span>
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700&auto=format&fit=crop&q=80"
+              alt="Robe haute couture femme signature"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Haute couture</p>
+            <h3 class="prod-nom">Robe Signature Luxeora</h3>
+            <p class="prod-prix">340 000 FCFA</p>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- fin panneau femme -->
+
+    <!-- ===== PANNEAU COUPLE ===== -->
+    <div class="tab-panneau" data-tab="couple">
+
+      <div class="sous-cat">Tenues en Pagne Traditionnel — Couple</div>
+      <div class="grille-prod">
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Nouveau</span>
+            <img
+              src="https://images.unsplash.com/photo-1529636444744-adffc9135a5e?w=700&auto=format&fit=crop&q=80"
+              alt="Couple en tenues en pagne africain traditionnel"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne · Couple assorti</p>
+            <h3 class="prod-nom">Ensemble Couple Wax Royal</h3>
+            <p class="prod-prix">255 000 FCFA / paire</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=700&auto=format&fit=crop&q=80"
+              alt="Couple africain en tenue de mariage coutumier"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne · Mariage coutumier</p>
+            <h3 class="prod-nom">Tenue Cérémonie Impériale</h3>
+            <p class="prod-prix">395 000 FCFA / paire</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Exclusif</span>
+            <img
+              src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&auto=format&fit=crop&q=80"
+              alt="Couple en kente assorti traditionnel africain"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne Kente · Couple</p>
+            <h3 class="prod-nom">Duo Kente Prestige Or</h3>
+            <p class="prod-prix">289 000 FCFA / paire</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&auto=format&fit=crop&q=80"
+              alt="Couple en pagne coordonné africain"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Pagne coordonné · Couple</p>
+            <h3 class="prod-nom">Harmonie Pagne Étoilé</h3>
+            <p class="prod-prix">198 000 FCFA / paire</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sous-cat" style="margin-top:70px">Tenues Européennes — Couple</div>
+      <div class="grille-prod">
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Best-Seller</span>
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&auto=format&fit=crop&q=80"
+              alt="Couple en tenues de soirée européenne"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Couple soirée</p>
+            <h3 class="prod-nom">Duo Élégance Obsidienne</h3>
+            <p class="prod-prix">465 000 FCFA / paire</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&auto=format&fit=crop&q=80"
+              alt="Mariage couple européen élégant"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Mariage</p>
+            <h3 class="prod-nom">Collection Noces Ivoire</h3>
+            <p class="prod-prix">590 000 FCFA / paire</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <img
+              src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=700&auto=format&fit=crop&q=80"
+              alt="Couple élégant tenue de gala"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Gala</p>
+            <h3 class="prod-nom">Ensemble Gala Lumière</h3>
+            <p class="prod-prix">420 000 FCFA / paire</p>
+          </div>
+        </div>
+
+        <div class="carte-prod">
+          <div class="prod-img">
+            <span class="etiquette">Édition Ltd.</span>
+            <img
+              src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700&auto=format&fit=crop&q=80"
+              alt="Couple signature luxeora haute couture"
+              loading="lazy"
+            />
+            <div class="prod-superpos">
+              <a href="#" class="prod-lien">Voir le produit →</a>
+            </div>
+          </div>
+          <div class="prod-info">
+            <p class="prod-cat">Européen · Signature</p>
+            <h3 class="prod-nom">Couple Signature Luxeora</h3>
+            <p class="prod-prix">650 000 FCFA / paire</p>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- fin panneau couple -->
+
+  </div><!-- fin tabs-wrap -->
+</section>
+
+<!-- ============================================================
+     À PROPOS
+============================================================ -->
+<section id="apropos">
+  <div class="ap-visuel">
+    <img
+      src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&auto=format&fit=crop&q=80"
+      alt="Atelier LUXEORA Bénin — Femme en pagne africain"
+    />
+    <div class="ap-superpos"></div>
+    <div class="ap-badge">
+      <span class="ap-badge-num">2005</span>
+      <span class="ap-badge-lbl">Fondée au Bénin</span>
+    </div>
+  </div>
+  <div class="ap-contenu">
+    <div class="sec-ew">La Maison</div>
+    <h2 class="sec-t">Une Vision<br><em>Née au Bénin</em></h2>
+    <div class="regle"></div>
+    <p>Fondée à Calavi Zogbadjè, au cœur du Bénin, LUXEORA Fashion House est née de la volonté de sublimer l'identité africaine tout en maîtrisant les codes de la haute couture européenne.</p>
+    <p>Nos artisans perpétuent des techniques ancestrales — broderies main, pagnes tissés, applications wax premium — en intégrant des matières nobles : laine italienne, soie française, cachemire.</p>
+    <p>Habiller une personne chez LUXEORA, c'est lui offrir une armure de confiance et un hommage à son héritage culturel béninois.</p>
+    <div class="ap-stats">
+      <div>
+        <div class="stat-n">20+</div>
+        <div class="stat-l">Ans d'expertise</div>
+      </div>
+      <div>
+        <div class="stat-n">3K+</div>
+        <div class="stat-l">Clients fidèles</div>
+      </div>
+      <div>
+        <div class="stat-n">150+</div>
+        <div class="stat-l">Créations / an</div>
+      </div>
+    </div>
+    <a href="#" class="btn-or">Découvrir notre histoire</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROMOTIONS
+============================================================ -->
+<section id="promo">
+  <div class="promo-fond-txt" aria-hidden="true">PROMO</div>
+
+  <div style="max-width:1280px;margin:0 auto 68px">
+    <div class="sec-ew">Offres Spéciales</div>
+    <h2 class="sec-t">Promotions<br><em>Exceptionnelles</em></h2>
+    <div class="regle"></div>
+  </div>
+
+  <div class="grille-promo">
+    <div class="carte-promo">
+      <div class="promo-badge">Offre Flash</div>
+      <div class="promo-pct">−30%</div>
+      <h3 class="promo-h">Collection Femme</h3>
+      <p class="promo-p">Robes de soirée et pagnes femme de la collection printemps. Élégance africaine et européenne réunies à prix privilégié.</p>
+      <a href="#collections" class="btn-or">Profiter de l'offre</a>
+    </div>
+
+    <div class="carte-promo">
+      <div class="promo-badge">Édition Limitée</div>
+      <div class="promo-pct">−20%</div>
+      <h3 class="promo-h">Costumes & Boubous</h3>
+      <p class="promo-p">Costumes sur mesure européens et grands boubous en pagne africain réunis dans une offre exceptionnelle pour hommes exigeants.</p>
+      <a href="#collections" class="btn-or">Saisir l'opportunité</a>
+    </div>
+
+    <div class="carte-promo">
+      <div class="promo-badge">Programme VIP</div>
+      <div class="promo-pct">Gold</div>
+      <h3 class="promo-h">Cercle Privé</h3>
+      <p class="promo-p">Rejoignez notre cercle privé LUXEORA Gold. Accès anticipé aux collections couple, invitations défilés et livraison offerte à Cotonou et environs.</p>
+      <div style="padding:22px;border:1px solid rgba(184,146,42,.2);margin-bottom:32px">
+        <p style="font-family:var(--f-corps);font-size:.92rem;font-style:italic;color:var(--cendre2);line-height:1.75">
+          "Mon agbada brodé et la robe en pagne de mon épouse pour notre mariage étaient absolument parfaits. LUXEORA, c'est la fierté béninoise."
+        </p>
+        <p style="font-family:var(--f-ui);font-size:.5rem;letter-spacing:.32em;color:var(--or);text-transform:uppercase;margin-top:12px">— Membre Gold · Abomey-Calavi</p>
+      </div>
+      <a href="#newsletter" class="btn-or">Devenir membre VIP</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TÉMOIGNAGES
+============================================================ -->
+<section id="temoignages">
+  <div style="text-align:center;max-width:600px;margin:0 auto 70px">
+    <div class="sec-ew c">Témoignages</div>
+    <h2 class="sec-t">Ils Nous Font<br><em>Confiance</em></h2>
+    <div class="regle c"></div>
+  </div>
+
+  <div class="grille-temo">
+
+    <div class="carte-temo">
+      <span class="guillemet">"</span>
+      <div class="etoiles">
+        <span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span>
+      </div>
+      <p class="temo-txt">Mon agbada sur mesure en pagne brodé pour notre cérémonie de mariage coutumier était somptueux. Les broderies dorées, le tissu impeccable… Tout Calavi en parlait. LUXEORA a redéfini l'élégance africaine.</p>
+      <div class="temo-auteur">
+        <div class="temo-avatar">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" alt="Kofi Adjovi"/>
+        </div>
+        <div>
+          <div class="temo-nom">Kofi Adjovi</div>
+          <div class="temo-role">Chef d'entreprise · Cotonou</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carte-temo">
+      <span class="guillemet">"</span>
+      <div class="etoiles">
+        <span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span>
+      </div>
+      <p class="temo-txt">Notre tenue de couple pour notre mariage était un rêve : un grand boubou royal assorti à ma robe en pagne kente. Deux mondes, une seule élégance parfaite. Merci à l'équipe LUXEORA de Zogbadjè !</p>
+      <div class="temo-auteur">
+        <div class="temo-avatar">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&auto=format&fit=crop&q=80" alt="Aminata"/>
+        </div>
+        <div>
+          <div class="temo-nom">Aminata & Sébastien</div>
+          <div class="temo-role">Couple · Abomey-Calavi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carte-temo">
+      <span class="guillemet">"</span>
+      <div class="etoiles">
+        <span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span><span class="etoile">★</span>
+      </div>
+      <p class="temo-txt">J'ai porté une robe en pagne kente LUXEORA lors d'une réception officielle à Porto-Novo. Les compliments ont été unanimes. C'est l'excellence de l'artisanat béninois révélée au grand jour.</p>
+      <div class="temo-auteur">
+        <div class="temo-avatar">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80" alt="Fatoumata Diallo"/>
+        </div>
+        <div>
+          <div class="temo-nom">Fatoumata Diallo</div>
+          <div class="temo-role">Attachée Culturelle · Porto-Novo</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     GALERIE STRIP
+============================================================ -->
+<div id="galerie">
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&auto=format&fit=crop&q=80" alt="LUXEORA galerie mode africaine" loading="lazy"/>
+    <div class="gal-overlay"><span class="gal-sym">✦</span></div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&auto=format&fit=crop&q=80" alt="LUXEORA galerie pagne traditionnel" loading="lazy"/>
+    <div class="gal-overlay"><span class="gal-sym">✦</span></div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&auto=format&fit=crop&q=80" alt="LUXEORA galerie haute couture" loading="lazy"/>
+    <div class="gal-overlay"><span class="gal-sym">✦</span></div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&auto=format&fit=crop&q=80" alt="LUXEORA galerie mode bénin" loading="lazy"/>
+    <div class="gal-overlay"><span class="gal-sym">✦</span></div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&auto=format&fit=crop&q=80" alt="LUXEORA galerie élégance africaine" loading="lazy"/>
+    <div class="gal-overlay"><span class="gal-sym">✦</span></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     NEWSLETTER
+============================================================ -->
+<section id="newsletter">
+  <div class="nl-wrap">
+
+    <div>
+      <div class="sec-ew">Rejoindre le Cercle</div>
+      <h2 class="sec-t">Restez<br><em>Inspiré</em></h2>
+      <div class="regle"></div>
+      <p class="nl-gauche p" style="font-family:var(--f-corps);font-size:1.05rem;color:var(--cendre2);line-height:1.9;margin-bottom:20px">Inscrivez-vous à notre newsletter et soyez le premier à découvrir nos nouvelles collections en pagne, nos événements et nos offres VIP.</p>
+      <p style="font-family:var(--f-corps);font-size:1.05rem;color:var(--cendre2);line-height:1.9">Chaque semaine, une sélection des plus belles pièces africaines et européennes directement dans votre boîte mail.</p>
+
+      <div class="nl-contact">
+        <div class="nl-ci">
+          <span class="nl-ico">✦</span>
+          <p class="nl-ct">Bénin, Abomey-Calavi<br>Zogbadjè (arrondissement de Godomey)</p>
+        </div>
+        <div class="nl-ci">
+          <span class="nl-ico">@</span>
+          <p class="nl-ct">
+            <a href="mailto:angeshop69@gmail.com">angeshop69@gmail.com</a>
+          </p>
+        </div>
+        <div class="nl-ci">
+          <span class="nl-ico">☎</span>
+          <p class="nl-ct">
+            <a href="tel:+2290166546144">+229 01 66 54 61 44</a><br>
+            <span style="font-style:italic;font-size:.9rem;color:var(--cendre)">Lun–Sam · 8h00 – 19h00</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <form action="#" method="post">
+      <div class="fg">
+        <label for="fn">Prénom</label>
+        <input type="text" id="fn" name="prenom" placeholder="Votre prénom" required/>
+      </div>
+      <div class="fg">
+        <label for="ln">Nom</label>
+        <input type="text" id="ln" name="nom" placeholder="Votre nom" required/>
+      </div>
+      <div class="fg">
+        <label for="em">Adresse e-mail</label>
+        <input type="email" id="em" name="email" placeholder="votre@email.com" required/>
+      </div>
+      <div class="cbg">
+        <input type="checkbox" id="ok" name="consent" required/>
+        <label for="ok">J'accepte de recevoir les communications de LUXEORA et ai pris connaissance de la <a href="#">politique de confidentialité</a>.</label>
+      </div>
+      <button type="submit" class="btn-or" style="width:100%;border:none;cursor:pointer;font-family:var(--f-ui);font-size:.64rem;letter-spacing:.32em;text-transform:uppercase">
+        Rejoindre le Cercle LUXEORA
+      </button>
+    </form>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="ft-haut">
+    <div class="ft-marque">
+      <span class="ft-logo-nom">Luxeora</span>
+      <span class="ft-logo-sous">Fashion House · Bénin</span>
+      <p>Maison de mode haut de gamme née à Calavi Zogbadjè, célébrant l'union du pagne africain traditionnel et de la haute couture européenne depuis 2005.</p>
+      <div class="ft-socials">
+        <a href="#" class="ft-soc" aria-label="Instagram">IG</a>
+        <a href="#" class="ft-soc" aria-label="Facebook">FB</a>
+        <a href="#" class="ft-soc" aria-label="WhatsApp">WA</a>
+        <a href="#" class="ft-soc" aria-label="TikTok">TK</a>
+      </div>
+    </div>
+
+    <div class="ft-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#">Homme en Pagne</a></li>
+        <li><a href="#">Homme Européen</a></li>
+        <li><a href="#">Femme en Pagne</a></li>
+        <li><a href="#">Femme Européenne</a></li>
+        <li><a href="#">Couples Assortis</a></li>
+        <li><a href="#">Éditions Limitées</a></li>
+      </ul>
+    </div>
+
+    <div class="ft-col">
+      <h4>La Maison</h4>
+      <ul>
+        <li><a href="#">Notre Histoire</a></li>
+        <li><a href="#">L'Atelier</a></li>
+        <li><a href="#">Nos Artisans</a></li>
+        <li><a href="#">Sur Mesure</a></li>
+        <li><a href="#">Presse</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="ft-col">
+      <h4>Nous Contacter</h4>
+      <div class="ft-ci">
+        <span class="ft-ici">✦</span>
+        <p class="ft-ct">Bénin, Abomey-Calavi<br>Zogbadjè, Godomey</p>
+      </div>
+      <div class="ft-ci">
+        <span class="ft-ici">@</span>
+        <p class="ft-ct">
+          <a href="mailto:angeshop69@gmail.com">angeshop69@gmail.com</a>
+        </p>
+      </div>
+      <div class="ft-ci">
+        <span class="ft-ici">☎</span>
+        <p class="ft-ct">
+          <a href="tel:+2290166546144">+229 01 66 54 61 44</a><br>
+          <span style="font-style:italic;font-size:.85rem;color:#555">Lun–Sam · 8h–19h</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft-bas">
+    <p class="ft-copy">© 2025 <span>LUXEORA Fashion House</span> — Bénin, Calavi Zogbadjè — Tous droits réservés</p>
+    <div class="ft-legal">
+      <a href="#">Mentions légales</a>
+      <a href="#">Confidentialité</a>
+      <a href="#">CGV</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
